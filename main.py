@@ -1,21 +1,28 @@
-# A phone at 1 percent confesses what that last text really was.
+# Last words at one percent: the famous "k", explained at last.
+# Entry writer for the one-percent contest; cap is 159 chars.
 import os
+from pathlib import Path
 
-LINE = "If I go dark mid-text, know this: \"k\" was never the message, I simply ran out of courage and battery."
-LIMIT = 159
+LAST_LINE = "If I go dark mid-text, know this: \"k\" was never the message, I simply ran out of courage and battery."
+CHAR_CAP = 159
+DEST = Path("/output/entry.txt")
+
+
+def check(text: str) -> str:
+    if text != text.strip():
+        raise SystemExit("last line carries stray padding")
+    if len(text.splitlines()) != 1:
+        raise SystemExit("last line must stay a single line")
+    if not 1 <= len(text) <= CHAR_CAP:
+        raise SystemExit(f"last line is {len(text)} chars, cap {CHAR_CAP}")
+    return text
 
 
 def main() -> None:
-    if LINE != LINE.strip():
-        raise ValueError("entry must not carry leading or trailing space")
-    if "\n" in LINE or "\r" in LINE:
-        raise ValueError("entry must stay on a single line")
-    if not 1 <= len(LINE) <= LIMIT:
-        raise ValueError(f"entry length {len(LINE)} outside 1..{LIMIT}")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(f"wrote {len(LINE)} chars to /output/entry.txt")
+    line = check(LAST_LINE)
+    DEST.parent.mkdir(parents=True, exist_ok=True)
+    DEST.write_text(line + os.linesep, encoding="utf-8")
+    print(f"one-percent entry: {len(line)} chars -> {DEST}")
 
 
 if __name__ == "__main__":

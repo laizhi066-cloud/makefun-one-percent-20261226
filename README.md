@@ -17,3 +17,5 @@ python3 main.py
 ```
 
 That writes the line above to `/output/entry.txt` after checking it is a single line within 159 characters.
+
+Why this line: the phone has to talk, that is the brief, so the twist does the work. The coldest text anyone sends turns out to be a confession about courage, not battery.
